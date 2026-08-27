@@ -1,0 +1,22 @@
+.LOGON tdprod/svc_churn_batch,${TD_PASSWORD};
+
+DATABASE CHURN_PROD;
+
+.IMPORT VARTEXT ',' FILE=churn_scores.csv
+
+.REPEAT *
+
+INSERT INTO CHURN_PROD.CHURN_SCORES
+(
+    customer_id,
+    churn_score,
+    score_dt
+)
+VALUES
+(
+    :customer_id,
+    :churn_score,
+    DATE
+);
+
+.LOGOFF;

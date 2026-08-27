@@ -1,0 +1,28 @@
+.LOGON tdprod/svc_churn_batch,${TD_PASSWORD};
+
+DATABASE CHURN_PROD;
+
+DELETE FROM CHURN_PROD.CHURN_FEATURES ALL;
+
+INSERT INTO CHURN_PROD.CHURN_FEATURES
+(
+    customer_id,
+    credit_score,
+    avg_monthly_balance,
+    num_products,
+    inactive_flag,
+    tenure_days
+)
+SELECT
+    c.customer_id,
+    c.credit_score,
+    a.avg_monthly_balance,
+    a.num_products,
+    a.inactive_flag,
+    (DATE - c.account_open_dt) AS tenure_days
+FROM CHURN_PROD.CUSTOMER_DIM c
+INNER JOIN CHURN_PROD.ACCOUNT_SUMMARY a
+    ON c.customer_id = a.customer_id
+WHERE c.account_status = 'ACTIVE';
+
+.LOGOFF;

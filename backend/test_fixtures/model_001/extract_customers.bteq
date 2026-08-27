@@ -1,0 +1,30 @@
+.LOGON tdprod/svc_churn_batch,${TD_PASSWORD};
+
+.SET WIDTH 254
+
+DATABASE CHURN_PROD;
+
+.EXPORT FILE=customer_extract.txt
+
+SELECT
+    c.customer_id,
+    c.account_open_dt,
+    c.credit_score,
+    c.state_cd,
+    a.avg_monthly_balance,
+    a.num_products,
+    a.last_txn_dt,
+    CASE
+        WHEN a.last_txn_dt < DATE - 90 THEN 1
+        ELSE 0
+    END AS inactive_flag
+FROM CHURN_PROD.CUSTOMER_DIM c
+INNER JOIN CHURN_PROD.ACCOUNT_SUMMARY a
+    ON c.customer_id = a.customer_id
+WHERE c.account_status = 'ACTIVE'
+  AND c.account_open_dt <= DATE - 30
+ORDER BY c.customer_id;
+
+.EXPORT RESET
+
+.LOGOFF;

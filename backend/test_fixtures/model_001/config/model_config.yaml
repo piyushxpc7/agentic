@@ -1,0 +1,28 @@
+model_id: customer_churn_score_001
+model_type: classification
+target_column: churn_label
+feature_columns:
+  - credit_score
+  - avg_monthly_balance
+  - num_products
+  - inactive_flag
+  - tenure_days
+source_table: CHURN_PROD.CHURN_FEATURES
+label_table: CHURN_PROD.CHURN_LABELS
+train_test_split: 0.8
+random_seed: 42
+
+# On-prem model is H2O; the GCP migration deliberately rebuilds it rather
+# than porting it as-is, so the target framework/algorithm is not the same.
+original_model_algorithm: h2o
+training_framework: xgboost
+
+# The on-prem H2O model's own last-reported evaluation performance, used as
+# the baseline the migrated model is compared against (aggregate metrics,
+# not row-for-row - a different algorithm is expected to disagree on
+# individual predictions).
+original_model_metrics:
+  accuracy: 0.83
+  precision: 0.79
+  recall: 0.74
+  auc: 0.81
