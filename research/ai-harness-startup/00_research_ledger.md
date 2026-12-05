@@ -139,3 +139,9 @@ Started: 2026-12-05. Orchestrator: Opus (synthesis/judgment). Subagents: Sonnet 
 
 ## S3 agent-authored code lifecycle discovery (public evidence only)
 - Dependency admission gate 52.5 (Socket Firewall Free, Dependabot cooldown, no victims found); runtime dead-code removal 49.5 (whitespace outside Java, no payer evidence). Nothing beats CI 51.5 materially. PR triage crowded (CodeRabbit $143M). Raw: raw/s3_agent_code_lifecycle.md
+
+## P1-P3 Offpeak for/against evidence (public only)
+- FOR: Sapiom $35M Series A (2026-08-05, agent cost router) [V]; seven-figure agent bills, much unattended [V]; batch 50% and cache stacking on Anthropic [V]; agent spend growth [S].
+- AGAINST: OpenAI background-mode tiers and Flex wind-down [V aggregator]; batch not ZDR-eligible, no chained tool calls, cache hits best-effort [V]; Doubleword autobatcher, OpenRouter batch endpoints exist; savings-share disputes [S]; no independent batchable-share figure anywhere.
+- Gap: no measurement of deferrable share of agent spend; this is the decisive unknown.
+- Raw: raw/p1_evidence_for.md, p2_evidence_against.md, p3_reports_papers_social.md
