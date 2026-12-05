@@ -145,3 +145,6 @@ Started: 2026-12-05. Orchestrator: Opus (synthesis/judgment). Subagents: Sonnet 
 - AGAINST: OpenAI background-mode tiers and Flex wind-down [V aggregator]; batch not ZDR-eligible, no chained tool calls, cache hits best-effort [V]; Doubleword autobatcher, OpenRouter batch endpoints exist; savings-share disputes [S]; no independent batchable-share figure anywhere.
 - Gap: no measurement of deferrable share of agent spend; this is the decisive unknown.
 - Raw: raw/p1_evidence_for.md, p2_evidence_against.md, p3_reports_papers_social.md
+
+## P4 Sapiom comparison (public only)
+- Verdict: partially covered. Sapiom = router + budget control + hosted inference; no batch/flex/cache-aware scheduling found (absence only; router and pricing pages 404). OpenRouter/Vercel batch are separate opt-in APIs; Doubleword runs own inventory. Wedge = automatic deadline-aware deferral onto provider batch/flex tiers + cache awareness. Anthropic native auto-batch is the biggest risk. Raw: raw/p4_sapiom_comparison.md. CLI spec: 15_offpeak_audit_cli_spec.md
