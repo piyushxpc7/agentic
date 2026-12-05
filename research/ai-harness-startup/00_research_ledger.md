@@ -148,3 +148,9 @@ Started: 2026-12-05. Orchestrator: Opus (synthesis/judgment). Subagents: Sonnet 
 
 ## P4 Sapiom comparison (public only)
 - Verdict: partially covered. Sapiom = router + budget control + hosted inference; no batch/flex/cache-aware scheduling found (absence only; router and pricing pages 404). OpenRouter/Vercel batch are separate opt-in APIs; Doubleword runs own inventory. Wedge = automatic deadline-aware deferral onto provider batch/flex tiers + cache awareness. Anthropic native auto-batch is the biggest risk. Raw: raw/p4_sapiom_comparison.md. CLI spec: 15_offpeak_audit_cli_spec.md
+
+## W1-W2 WindTunnel (agent-fleet failure-testing harness; idea from ChatGPT, self-scored 64.5 unvalidated)
+- W2 red-team score 39.5/100. Few buyers (est. 5-10 cos at 1000+ concurrency [U]); Cognition and Salesforce built in-house [V]; free substitutes (AgentBreak, llmposter, ChaosLLM, MockServer, Locust, Toxiproxy); Antithesis $2,999/mo [V]; episodic use, high churn; est. 3-12 accounts yr1 (~$72K ARR) [U].
+- W1 claim checks: Qoder 20M tasks/day post verified (2026-12-01), Vals Valkyrie verified (2026-12-04, eval runner), "9.2x shorter sessions" NOT confirmed (arXiv 2611.12122 says 2-3x shorter) - do not cite. Red Hat claim not found as phrased.
+- Verdict: rejected as SaaS; only narrow wedge = provider-realistic fault library + fleet-level report, thin vs free tools; possible only as CI deploy gating. Offpeak (53.0) stays the pick.
+- Raw: raw/w1_verify_competitors.md, raw/w2_demand_redteam.md
