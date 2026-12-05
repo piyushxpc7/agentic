@@ -1,3 +1,5 @@
+> UPDATE: latest decision is research/ai-harness-startup/14_final_startup_choice.md (Offpeak). Read it first; it supersedes the Triage CI pick.
+
 # Prompt for next session (paste as the first message)
 
 You are continuing a research mission. Repo: piyushxpc7/agentic, branch claude/harness-research-1, directory research/ai-harness-startup/. Read 00_research_ledger.md (full history, decisions D1-D9), 13_final_decision.md and 07_rejected_theses.md first. Do NOT restart and do NOT revisit Countersign (user-rejected; Pruvz occupies it).

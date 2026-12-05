@@ -126,10 +126,16 @@ Started: 2026-12-05. Orchestrator: Opus (synthesis/judgment). Subagents: Sonnet 
 - R7-A (reversible-write/undo layer, raw/r7_reversible_write.md): 45/100 NO-BUILD. Harmful writes (email, money, third-party deletes) are not invertible => degrades to hold+approve, already native (OpenAI needsApproval, Claude canUseTool, Temporal sagas, Cloudflare WriteGuard); free OSS undo tools exist; Rubrik owns enterprise story; no verified $ incident or WTP at $500-2k; Atomix is prior art. Gate if forced: 2 of 5 design partners pay $200+/mo in 14 days.
 - D9 (orchestrator, session-budget stop): After R5-R7 every red-teamed candidate fell below 50 (Portal-Link 46, bill audit 47, undo 45, mixed-fleet 45). Only un-red-teamed survivor >60: CI/test selection for agent-PR floods (62, D2). Decision recorded in 13_final_decision.md as PROVISIONAL; next session must red-team it first.
 
-### Round 8 and final discovery round 9 · December 5, 2026
+## S1 efficiency discovery (public evidence only)
+- Agent step scheduler (batch/flex routing + TTL/cache co-location): 53.0. Shared fetch cache + distill proxy: 50.5. Seven others rejected (gateway caches commodity; compression occupied by Compresr, The Token Company, Headroom).
+- Key evidence: batch 50% off [V]; arXiv 2601.06007 caching 45-80% [V]; dedup only ~11.65% on web fetches [V]. Weakness: sequential loops limit batch-eligible share (~30% [U]); provider absorption risk.
+- Kill test (public): share of tokens in non-interactive steps in public traces; kill if <25%.
+- Raw: raw/s1_efficiency.md
 
-[S] Continued from branch head 70e9a29 and D1–D9. Three independent GPT reviewers were used with user approval. No new arXiv claims were introduced.
+## S2 tool-ecosystem discovery (public evidence only)
+- ToolCI (OpenAPI -> curated MCP tool surface + cross-model eval gate): 57.5 on paper, but Anthropic acquired Stainless (2026-05-18, hosted products wound down) [V]; absorption risk high; likely fails "more valuable as agents get smarter" test. Client x model compatibility CI: 47.0.
+- Rejected: schema-drift monitors, provider analytics (PostHog, AgentCat, Agnost), x402 metering, MCP security scanners, rate limiting/billing, skill registries.
+- Raw: raw/s2_tool_ecosystem.md
 
-- **D10** [U] Triage CI falls from 62 to 51.5/100; three independent scores ranged from 47.5 to 48.5. The adjacent public price is for a bundle, and operators publish internal implementations. [Decision](raw/r8_ci_decision.md)
-- **D11** [U] Ran one additional discovery round. PostgreSQL tenant slices scored 43; tenant-aware SaaS API dispatch scored 43.5. Incumbent functionality undermines both wedges. Choose Triage CI for a conditional paid pilot; stop on day 14 unless two independent buyers pay $750 each and one demonstrates projected net savings of at least $2,250/month before the fee. [Memo](12_final_investment_memo_v2.md) · [Execution plan](10_30_day_plan.md)
-- [U] Open uncertainties: attainable buyer count, incremental savings against free selection, installation friction, regression recall, retention and multi-stack expansion. No pilot payment has been observed in this work.
+## S3 agent-authored code lifecycle discovery (public evidence only)
+- Dependency admission gate 52.5 (Socket Firewall Free, Dependabot cooldown, no victims found); runtime dead-code removal 49.5 (whitespace outside Java, no payer evidence). Nothing beats CI 51.5 materially. PR triage crowded (CodeRabbit $143M). Raw: raw/s3_agent_code_lifecycle.md
