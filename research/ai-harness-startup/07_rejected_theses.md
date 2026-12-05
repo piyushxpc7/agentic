@@ -34,3 +34,16 @@ Scores are from `06_startup_opportunity_scoring.md`. Rejection is for missing de
 | T26 Risk-scored review triage | 56.5 | Shortlisted, then lost the adversarial pass (vague budget owner; eval vendors adjacent). |
 | T32 Blast-radius for coding agents on infra | 58.5 | Shortlisted, then lost (inside the coding-agent vendors' and cloud IAM's product surface). |
 | T20 RL environments from SaaS simulations | 60.5 | Shortlisted. Under red-team review; see 11. |
+
+## Later adversarial decisions
+
+[S] Scores and findings below reproduce the branch handoff in [13_final_decision.md](13_final_decision.md). They refer to the specific proposals evaluated.
+
+| Proposal | Score | Deciding objection |
+|---|---:|---|
+| Portal-Link | 46 | [S] Hosted login and session reuse overlap Kernel and Browserbase. [Review](raw/r6_portal_link_redteam.md) |
+| AI bill audit | 47 | [S] Vaudit sells reconciliation. Recovery revenue depends on unusually large eligible spend. [Review](raw/r7_ai_bill_audit.md) |
+| Undo layer | 45 | [S] Sending and settling introduce irreversible effects outside the adapter. [Review](raw/r7_reversible_write.md) |
+| Mixed-fleet coordination | 45 | [S] Free coordination tools and native planning weaken pricing power. [Review](raw/r5_d1_mixed_fleet.md) |
+| Session continuity | 27 | [S] Free converters and native import compete for the same workflow. [Handoff](13_final_decision.md) |
+| Settle | 43.5 | [S] Ambiguous outcomes depend on each provider's recovery contract. [Handoff](13_final_decision.md) |

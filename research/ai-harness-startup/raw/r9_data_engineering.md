@@ -1,0 +1,15 @@
+# Discovery round 9 · PostgreSQL tenant slices for parallel coding agents
+
+[V] Baseshift advertises tenant and time-window subsets, masks during copying from an existing Postgres source, offers disposable writable sandboxes, BYOC, a free tier and Pro starting at $30/month. The site describes self-serve availability. Its page establishes competitor positioning and list price only. [Baseshift](https://www.baseshift.com/postgres)
+
+[V] Xata combines deterministic masking, nightly staging replicas and copy-on-write branches while leaving production on another host. Its own page labels FK-based subsetting “Coming soon.” [Xata](https://xata.io/postgres-data-masking)
+
+[V] Tonic Structural documents SQL-filtered target tables and relational traversal. Neon documents declarative column masking when branching. Neosync's repository describes SQL subsetting, referential integrity and CI configuration, and says the repository is no longer actively maintained after acquisition. [Tonic](https://docs.tonic.ai/app/generation/subsetting/subsetting-about) · [Neon](https://neon.com/blog/handle-pii-staging-databases) · [Neosync](https://github.com/nucleuscloud/neosync)
+
+[U] The proposed buyer is a SaaS platform lead running many concurrent coding sessions against one shared staging tenant. A tenant-specific seed could reproduce a real issue and avoid write collisions. Production data access takes trust, and a synthetic fixture may be simpler. The $30 advertised entry price makes $500–2,000/month plausible only when the buyer can name an expensive workflow other offers leave unresolved. Parallel clones alone do not establish this premium.
+
+[U] Two engineers could ship customer-run extraction from one read replica, one declared tenant root, an explicit allowlist of columns, deterministic transformations, FK validation and a disposable Docker/Postgres instance per worktree. Use one consistent source snapshot, mask before persistence, reject unknown schema changes and cap fan-out. Add one application-level fixture assertion since FK integrity alone misses implicit joins and JSON fields. Fail closed on cycles and unsupported types until implemented. This narrow MVP excludes general PII discovery, instant multi-terabyte cloning and safe automatic inference of a tenant boundary across arbitrary schemas.
+
+[U] The hard problem is copying enough dependent rows for fidelity without crossing tenant boundaries through shared lookup tables, shared identities or implicit relationships. Each customer supplies application-specific policy. Per-schema work can support consulting revenue while hurting remote self-service adoption and gross margins. The long-lived differentiation would need measured wins against Baseshift on real workloads and repeatable policies for more than one customer.
+
+[U] Independent score 43.0/100: Pain 6, WTP 3, TechDiff 4, Market 5, Whitespace 1, Timing 7, Feasibility 6, Moat 3, CAC 3, VC 4. Price is the chief negative signal; no paid evidence for the narrower tenant/worktree buyer. Treat the linked feature claims as vendor representations pending side-by-side testing.

@@ -1,0 +1,11 @@
+# Discovery round 9 — quota-aware SaaS API job scheduling
+
+[U] Distinct wedge from round 5's **model** rate-limit coordinator: dispatch queued CRM reads across many customers while sharing an application-wide provider allowance. Buyer is a SaaS integrations lead. Use a tenant key, a provider/app key, configurable weights, and Retry-After to reschedule eligible reads. More agent concurrency could amplify contention even with perfect model output.
+
+[V] Practitioners on Trigger.dev's public feature thread describe consuming rate-limited enrichment APIs; one says throttling was the remaining obstacle to moving jobs from Inngest. This is primary evidence of users asking an existing jobs vendor for a feature. Contract size and budget for a separate vendor are unknown. [Feedback](https://feedback.trigger.dev/p/rate-limiting-on-v3)
+
+[V] Inngest already documents per-tenant throttling plus concurrency, distinguishing these from fair key-queue scheduling, offered to enterprise customers on request. Its throttling limits function starts; multiple API requests inside one run need separate accounting. Trigger.dev advertises per-tenant queues. [Inngest](https://www.inngest.com/docs/durable-execution/flow-control/multi-tenancy) · [Throttle granularity](https://www.inngest.com/docs/durable-execution/flow-control/throttling) · [Trigger.dev](https://trigger.dev/product/concurrency-and-queues)
+
+[U] Two founders could build a single-provider, read-only adapter in 30 days using a transactional reservation ledger and tenant round-robin. The hard parts are learning undocumented quotas, tracking unobserved traffic on the same credential and preserving deadlines during retried work. A neutral scheduler introduces a network dependency even when a customer's native queue handles nearly everything. Seek active requesters through public integrations communities; the case for a $750 monthly fee requires documented incident or backlog costs. No prepaid buyer identified. At $9,000 ACV, $100M requires 11,112 accounts; no substantiated population or expansion path.
+
+[U] Score 43.5/100: Pain 6, WTP 3, TechDiff 4, Market 4, Whitespace 2, Timing 6, Feasibility 7, Moat 3, CAC 4, VC 4. Based on the repo weights, 9+4.5+4+4+2+6+7+3+2+2 = 43.5. Reject as a standalone company.
